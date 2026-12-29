@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+@keyframes orbit-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes orbit-rev {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes breathe-soft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: scale(1.045);
+    opacity: 1;
+  }
+}
+
+.avatar-orbit-outer {
+  animation: orbit-slow 24s linear infinite;
+}
+
+.avatar-orbit-inner {
+  animation: orbit-rev 16s linear infinite;
+}
+
+.avatar-orbit-fast {
+  animation: orbit-slow 3.5s linear infinite;
+}
+
+.avatar-breathe {
+  animation: breathe-soft 2.2s ease-in-out infinite;
+}
+
+.avatar-breathe-fast {
+  animation: breathe-soft 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-orbit-outer,
+  .avatar-orbit-inner,
+  .avatar-orbit-fast,
+  .avatar-breathe,
+  .avatar-breathe-fast {
+    animation: none !important;
+  }
+}
+
+.reduced-motion .avatar-orbit-outer,
+.reduced-motion .avatar-orbit-inner,
+.reduced-motion .avatar-orbit-fast,
+.reduced-motion .avatar-breathe,
+.reduced-motion .avatar-breathe-fast {
+  animation: none !important;
+}
+
+.pb-safe {
+  padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+}

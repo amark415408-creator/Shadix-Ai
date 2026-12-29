@@ -1,0 +1,6 @@
+{
+  "name": "SHADIX SOUL",
+  "description": "Intelligence Beyond Imagination — Futuristic mobile-first AI assistant platform with memory, emotion states, Hindi/English voice assistant, code workbench, admin panel, and complete PHP 8+ / MySQL PDO source package.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
